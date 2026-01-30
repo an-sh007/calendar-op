@@ -1,0 +1,26 @@
+<div>
+  <h3>Add Booking</h3>
+  <form (ngSubmit)="addBooking()" #bookingForm="ngForm">
+    <label>Guest Name:
+      <input name="guestName" [(ngModel)]="booking.guestName" required />
+    </label><br />
+    <label>Start Date:
+      <input name="startDate" type="datetime-local" [(ngModel)]="booking.startDate" required />
+    </label><br />
+    <label>End Date:
+      <input name="endDate" type="datetime-local" [(ngModel)]="booking.endDate" required />
+    </label><br />
+    <label>Status:
+      <select name="status" [(ngModel)]="booking.status">
+        <option value="Confirmed">Confirmed</option>
+        <option value="Pending">Pending</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+    </label><br />
+    <button type="submit" [disabled]="loading || !bookingForm.valid">Add Booking</button>
+  </form>
+  <div *ngIf="result">
+    <strong>Booking added!</strong>
+  </div>
+  <div *ngIf="error" style="color:red">{{ error }}</div>
+</div>
